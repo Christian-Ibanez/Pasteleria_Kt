@@ -7,6 +7,7 @@ import com.example.myapplication.model.Product
 import com.example.myapplication.model.ProductRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class ProductDataViewModel(savedStateHandle: SavedStateHandle): ViewModel() {
@@ -15,11 +16,7 @@ class ProductDataViewModel(savedStateHandle: SavedStateHandle): ViewModel() {
     val product: StateFlow<Product?> = _product.asStateFlow()
 
     init {
-        val itemId: String? = savedStateHandle("itemId")
-
-        if (itemId!= null){
-            loadProduct(itemId)
-
+        val itemId: String? = savedStateHandle["itemId"]
         }
 
         private fun loadProduct(id:String){
@@ -28,5 +25,3 @@ class ProductDataViewModel(savedStateHandle: SavedStateHandle): ViewModel() {
             }
         }
     }
-
-}

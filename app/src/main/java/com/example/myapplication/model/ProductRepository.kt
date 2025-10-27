@@ -1,17 +1,36 @@
 package com.example.myapplication.model
 
 object ProductRepository {
+    // Usamos imágenes de https://picsum.photos/ para el ejemplo
     private val products = listOf(
-        Product(id = "p1", nombre = "Laptop Pro", imagenUrl = "", descripcion = "Laptop potente"),
-        Product(id = "p2", nombre = "Mouse Gamer", imagenUrl = "", descripcion = "Mouse"),
-        Product(id = "p3", nombre = "Teclado Gamer", imagenUrl = "", descripcion = "Teclado"),
-        Product(id = "p4", nombre = "Audifonos Pro", imagenUrl = "", descripcion = "Audifonos"),
-        Product(id = "p5", nombre = "Microfono Gamer", imagenUrl = "", descripcion = "Microfono"),
-        Product(id = "p6", nombre = "Luces Gamer", imagenUrl = "", descripcion = "Luces Gamer"),
-        Product(id = "p7", nombre = "Figura", imagenUrl = "", descripcion = "Laptop Figura"),
-        Product(id = "p8", nombre = "MousePad Gamer", imagenUrl = "", descripcion = "MousePad"),
-        Product(id = "p9", nombre = "Gafas VR", imagenUrl = "", descripcion = "Gafas VR"),
-        Product(id = "p10", nombre = "PlayStation 3", imagenUrl = "", descripcion = "Consola ps3")
-
+        Product(
+            id = "p1",
+            nombre = "Laptop Pro X",
+            imagenUrl = "https://picsum.photos/id/1/400/300",
+            descripcion = "Una laptop potente con procesador de última generación, 32GB de RAM y SSD de 1TB."
+        ), Product(
+            id = "p2",
+            nombre = "Mouse Inalámbrico Ergo",
+            imagenUrl = "https://picsum.photos/id/20/400/300",
+            descripcion = "Diseño ergonómico para máxima comodidad durante horas de uso. Conexión Bluetooth 5.0."
+        ), Product(
+            id = "p3",
+            nombre = "Teclado Mecánico RGB",
+            imagenUrl = "https://picsum.photos/id/30/400/300",
+            descripcion = "Switches mecánicos (blue) para una respuesta táctil y sonora. Iluminación RGB personalizable."
+        ), Product(
+            id = "p4",
+            nombre = "Monitor Curvo 34\" Ultrawide",
+            imagenUrl = "https://picsum.photos/id/40/400/300",
+            descripcion = "Resolución 4K y pantalla curva para una inmersión total en tus juegos y películas."
+        )
     )
+
+    fun getProducts(): List<Product> {
+        return products
+    }
+
+    fun getProductById(id: String): Product? {
+        return products.find { it.id == id }
+    }
 }
